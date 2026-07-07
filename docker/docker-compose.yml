@@ -1,0 +1,21 @@
+services:
+
+  polar-postgres-catalog:
+    image: "postgres:3.4"
+    container_name: "polar-postgres-catalog"
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER:user
+      - POSTGRES_PASSWORD:password
+      - POSTGRES_DB:catalog-database
+
+  catalog-service:
+    depends_on:
+      - polar-postgres-catalog
+    image: "todokaima/catalogservice"
+    ports:
+      - 9001:9001
+    environment:
+      - BPL_JVM_THREAD_COUNT=50
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://polar-postgres-catalog:5432/catalog-database
